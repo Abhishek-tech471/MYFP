@@ -1,0 +1,28 @@
+.skill-group {
+  padding-block: clamp(10px, 1vw, 18px);
+  border-top: 1px solid var(--rule);
+}
+
+.skill-group:last-child {
+  padding-bottom: 0;
+}
+
+.skill-group dt {
+  margin-bottom: 0.45em;
+  color: var(--coral);
+}
+
+.skill-group dd {
+  font-size: clamp(14px, 1.08vw, 19px);
+  line-height: 1.5;
+  color: var(--paper);
+  text-wrap: pretty;
+}
+
+@media (min-width: 620px) and (max-width: 920px) {
+  .skill-groups {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--panel-padding);
+  }
+}

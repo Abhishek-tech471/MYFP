@@ -1,0 +1,159 @@
+@import '@fontsource/anton/latin-400.css';
+@import '@fontsource-variable/dm-sans/wght.css';
+
+:root {
+  --ink: #190e14;
+  --paper: #f1e5df;
+  --coral: #e58d87;
+  --muted: #bbaaad;
+  --rule: #e58d8761;
+  --display: 'Anton', Impact, sans-serif;
+  --nav-height: clamp(54px, 4.5vw, 74px);
+  --page-width: min(90%, 1620px);
+  --panel-padding: clamp(20px, 2.2vw, 40px);
+  --section-gap: clamp(20px, 1.8vw, 32px);
+  --body-size: clamp(15px, 1.15vw, 20px);
+
+  font-family: 'DM Sans Variable', sans-serif;
+  color: var(--paper);
+  background: var(--ink);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
+}
+
+body {
+  min-width: 320px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+a:hover {
+  color: var(--coral);
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+::selection {
+  background: var(--coral);
+  color: var(--ink);
+}
+
+.page-width {
+  width: var(--page-width);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  font-size: clamp(10px, 0.8vw, 13px);
+  letter-spacing: 0.16em;
+  font-weight: 500;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  font: 400 clamp(1.4rem, 1.95vw, 2.2rem) / 1.15 var(--display);
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+.section-title .arrow {
+  color: var(--coral);
+  font-size: 0.6em;
+  transform: rotate(90deg);
+}
+
+.arrow {
+  display: inline-block;
+  position: relative;
+  width: 0.92em;
+  height: 0.92em;
+  border-top: 1px solid;
+  border-right: 1px solid;
+  transition: transform 180ms ease;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+}
+
+.arrow::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 1.25em;
+  height: 1px;
+  background: currentColor;
+  transform: rotate(-45deg);
+  transform-origin: right center;
+}
+
+a:hover .arrow {
+  transform: translate(0.15em, -0.15em);
+}
+
+.star {
+  display: inline-block;
+  position: relative;
+  width: 1em;
+  height: 1em;
+  color: var(--coral);
+}
+
+.star::before,
+.star::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+}
+
+.star::after {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  a,
+  .arrow,
+  .project-cover img {
+    transition: none;
+  }
+}
