@@ -1,5 +1,6 @@
 import './App.css'
 import About from './components/About'
+import Achievements from './components/Achievements'
 import Contact from './components/Contact'
 import Education from './components/Education'
 import Navbar from './components/Navbar'
@@ -14,6 +15,7 @@ function App() {
       <Hero />
       <main>
         <Projects />
+        <Achievements />
         <div className="profile page-width">
           <Skills />
           <About />

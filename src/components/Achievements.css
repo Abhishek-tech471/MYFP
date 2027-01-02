@@ -1,0 +1,90 @@
+.achievements-section {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  align-items: center;
+  gap: var(--panel-padding);
+  padding-block: clamp(40px, 5vw, 90px);
+}
+
+.achievements-quote {
+  font: 400 clamp(2.6rem, 5.2vw, 5.85rem) / 0.94 var(--display);
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+.achievements-quote span {
+  color: var(--coral);
+}
+
+.achievements-list {
+  list-style: none;
+}
+
+.achievements-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--panel-padding);
+}
+
+.achievements-list li + li {
+  margin-top: var(--panel-padding);
+  padding-top: var(--panel-padding);
+  border-top: 1px solid var(--rule);
+}
+
+.achievements-list .eyebrow {
+  color: var(--coral);
+}
+
+.achievements-list h3 {
+  margin-block: 0.35em;
+  font: 400 clamp(1.5rem, 2.5vw, 2.8rem) / 1.1 var(--display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.achievement-description {
+  max-width: 55ch;
+  color: var(--muted);
+  font-size: var(--body-size);
+  line-height: 1.55;
+}
+
+.achievement-place {
+  flex-shrink: 0;
+  font: 400 clamp(0.8rem, 1.2vw, 1.35rem) / 1 var(--display);
+  letter-spacing: 0.12em;
+  color: var(--coral);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.achievement-place span {
+  display: block;
+  margin-bottom: 0.12em;
+  font-size: 3.4em;
+  letter-spacing: -0.025em;
+}
+
+@media (max-width: 820px) {
+  .achievements-section {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .achievements-quote {
+    font-size: clamp(2.6rem, 11vw, 4.6rem);
+  }
+
+  .achievement-place {
+    font-size: clamp(0.75rem, 3.6vw, 1rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .achievements-list li {
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

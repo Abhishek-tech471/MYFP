@@ -37,6 +37,11 @@
   gap: clamp(22px, 3vw, 54px);
 }
 
+.nav-toggle,
+.nav-menu {
+  display: none;
+}
+
 .nav-contact {
   justify-self: end;
   gap: 0.7em;
@@ -76,11 +81,11 @@
   .nav-content {
     display: flex;
     justify-content: space-between;
-    font-size: clamp(11px, 3.2vw, 14px);
+    font-size: 13px;
   }
 
   .nav-links {
-    gap: 3vw;
+    gap: 2.5vw;
   }
 
   .nav-contact {
@@ -88,12 +93,45 @@
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 540px) {
   .nav-links {
-    gap: 2.5vw;
+    display: none;
   }
 
-  .nav-contact .arrow {
-    display: none;
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 10px;
+  }
+
+  .nav-toggle span {
+    width: 16px;
+    height: 7px;
+    border-block: 1px solid;
+  }
+
+  .nav-content:has(.nav-menu:popover-open) .nav-toggle {
+    color: var(--coral);
+  }
+
+  .nav-menu:popover-open {
+    position: fixed;
+    inset: var(--nav-height) 0 auto;
+    display: grid;
+    width: 100%;
+    margin: 0;
+    padding: 8px 5%;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 16px;
+    max-height: calc(100dvh - var(--nav-height));
+    overflow-y: auto;
+  }
+
+  .nav-menu a + a {
+    border-top: 1px solid var(--rule);
   }
 }

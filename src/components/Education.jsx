@@ -23,16 +23,19 @@ const education = [
 
 function Education() {
   return (
-    <section className="education-section page-width" id="education" aria-labelledby="education-title">
-      <h2 className="section-title" id="education-title">
-        Education <span className="arrow" aria-hidden="true" />
+    <section className="education-section page-width" id="education" aria-label="Education">
+      <h2 className="education-quote">
+        <span className="star" aria-hidden="true" />
+        <span>“I learn best<br />by building.”</span>
       </h2>
       <ol className="education-list">
         {education.map(({ period, program, institution, detail }) => (
           <li key={program}>
             <p className="eyebrow">{period}</p>
-            <h3>{program}</h3>
-            <p>{institution}</p>
+            <div>
+              <h3>{program}</h3>
+              <p>{institution}</p>
+            </div>
             <p className="education-detail">{detail}</p>
           </li>
         ))}
